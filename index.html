@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidyora | Classes 6–12</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#4b35c9">
+<link rel="icon" id="fav" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2226%22%20fill%3D%22%234b35c9%22/%3E%3Cpath%20d%3D%22M50%2014l6%2014%2014%206-14%206-6%2014-6-14-14-6%2014-6z%22%20fill%3D%22%23ffb627%22/%3E%3Cpath%20d%3D%22M14%2058q20-8%2036%206%2016-14%2036-6v24q-20-8-36%206-16-14-36-6z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M50%2064v24%22%20stroke%3D%22%234b35c9%22%20stroke-width%3D%223%22/%3E%3C/svg%3E">
+<style>
+#brand{display:flex;gap:12px;align-items:center}#logo{width:60px;height:60px;border-radius:16px;object-fit:cover;background:#fff}
+#pick{display:flex;gap:12px;align-items:center;margin:6px 0}#pick button{width:68px;height:68px;padding:3px;border-radius:50%;background:none;border:3px solid var(--line)}#pick button.on{border-color:var(--sun)}#pick img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+
+:root{--bg:#f6f4ff;--card:#fff;--ink:#1c1840;--mut:#67628a;--line:#e3dff5;--brand:#4b35c9;--sun:#ffb627}
+@media(prefers-color-scheme:dark){:root{--bg:#121028;--card:#1d1a3c;--ink:#f1efff;--mut:#aaa5d0;--line:#343060}}
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:720px;margin:auto;padding:14px 14px 100px}
+h1{background:var(--brand) radial-gradient(circle at 100% 0,var(--sun) 0 70px,transparent 71px);color:#fff;padding:30px 20px 22px;border-radius:8px 8px 32px 8px;font:700 1.65rem/1.2 Georgia,serif;margin:0 0 14px}
+h1 small{display:block;font:400 .9rem/1.5 system-ui;margin-top:8px}
+h2{font:700 1.25rem Georgia,serif;margin:0 0 10px}
+p{white-space:pre-wrap;margin:6px 0}a{color:inherit}
+input,textarea,button,select{font:inherit;width:100%;padding:12px 14px;margin:5px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{background:var(--brand);color:#fff;border:0;font-weight:600;cursor:pointer}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--sun)}
+section,.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}
+#demo{font-size:.8rem;color:var(--mut)}
+#me{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#me #who{flex:1;font-weight:700}
+#me label,#me button{width:auto;font-size:.85rem;color:var(--mut);background:none;padding:4px}#me input{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:720px;margin:auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:2}
+nav button{flex:1;margin:0;padding:6px 0;background:none;color:var(--mut);font-size:.75rem;line-height:1.3}
+nav span{display:block;font-size:1.35rem}
+nav button.on{color:var(--brand);background:var(--bg)}
+nav #openai{background:var(--sun);color:#1c1840;border-radius:22px;margin-top:-22px}
+#aipage{position:fixed;inset:0;z-index:3;margin:auto;max-width:720px;border:0;border-radius:0;padding:0;background:var(--bg);display:flex;flex-direction:column}
+#aitop{display:flex;align-items:center;gap:10px;background:var(--brand);color:#fff;padding:10px 12px;border-radius:0 0 24px 8px}
+#aitop h2{flex:1;margin:0;font-size:1.1rem}#aitop button{width:44px;background:#fff2;margin:0}#aitop select{width:auto;margin:0;padding:8px}
+#ailog{overflow:auto;flex:0 1 auto;padding:8px 14px}
+#ailog:not(:empty){flex:1}#ailog:not(:empty)+#hint{display:none}
+#ailog p{max-width:88%;width:fit-content;background:var(--card);border:1px solid var(--line);padding:11px 14px;border-radius:4px 18px 18px 18px;margin:10px 0}
+#ailog p.me{margin-left:auto;background:var(--brand);color:#fff;border:0;border-radius:18px 4px 18px 18px}
+#hint{flex:1;overflow:auto;padding:28px 18px}#hint h3{font:700 1.6rem/1.25 Georgia,serif;margin:0 0 14px}
+#hint button{background:var(--card);color:var(--ink);border:1px solid var(--line);text-align:left}
+#composer{padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+#composer .row{display:flex;gap:8px;align-items:center}#composer textarea{flex:1;resize:none;border-radius:22px;background:var(--bg)}
+#composer .row button{width:48px;height:48px;border-radius:50%;padding:0;flex:none}
+#pprev{display:flex;gap:8px;align-items:center}#pprev img{height:64px;border-radius:10px}#composer #pprev button{width:auto;margin:0}#ailog p.me img{display:block;max-width:200px;border-radius:10px;margin-bottom:6px}
+#composer small,summary{color:var(--mut);font-size:.75rem}
+#micstate:empty{display:none}
+.think i{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:var(--brand)}
+.think i,#dots i{animation:hop 1s infinite}.think i:nth-child(2),#dots i:nth-child(2){animation-delay:.15s}.think i:nth-child(3),#dots i:nth-child(3){animation-delay:.3s}
+@keyframes hop{30%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.think i,#dots i{animation:none}}
+#dots{text-align:center}#dots i{display:inline-block;width:10px;height:10px;margin:4px;border-radius:50%;background:var(--brand)}
+#toast{position:fixed;z-index:9;left:16px;right:16px;bottom:90px;background:#1c1840;color:#fff;padding:12px;border-radius:12px;text-align:center}
+#viewer{position:fixed;inset:0;z-index:8;background:var(--bg);overflow:auto;padding:0 8px 24px}#viewer header{position:sticky;top:0;display:flex;gap:8px;align-items:center;background:var(--bg)}#viewer header b{flex:1;overflow:hidden;white-space:nowrap}#viewer header button{width:auto}#pages canvas{width:100%;margin:6px 0;background:#fff}
+.act{display:flex;gap:8px}
+[hidden]{display:none!important}
+#stories{display:flex;gap:10px;overflow-x:auto;padding:4px 0}#stories button{width:74px;flex:none;background:none;color:var(--ink);font-size:.75rem;padding:0;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#stories img,#stories .plus{display:flex;align-items:center;justify-content:center;margin:auto;width:60px;height:60px;border-radius:50%;border:3px solid var(--sun);object-fit:cover;font-size:2rem}
+.sheet{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;padding:14px;max-width:720px;margin:auto}.sheet img,.sheet canvas{max-width:100%;display:block;margin:8px auto;border-radius:14px}.sheet audio{width:100%}
+#cropc{touch-action:none}#crop{z-index:8}
+</style>
+</head>
+<body>
+<h1><div id="brand"><img id="logo" alt="Logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2226%22%20fill%3D%22%234b35c9%22/%3E%3Cpath%20d%3D%22M50%2014l6%2014%2014%206-14%206-6%2014-6-14-14-6%2014-6z%22%20fill%3D%22%23ffb627%22/%3E%3Cpath%20d%3D%22M14%2058q20-8%2036%206%2016-14%2036-6v24q-20-8-36%206-16-14-36-6z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M50%2064v24%22%20stroke%3D%22%234b35c9%22%20stroke-width%3D%223%22/%3E%3C/svg%3E"><span id="appname">Vidyora</span></div><small>Gyan Coaching Centre, Classes 6–12</small></h1>
+<p id="demo" hidden><b>Preview mode:</b> no real SMS is sent; the OTP appears on screen. Owners log in with the owner code. Do not enter real details.</p>
+<section id="login">
+<p><b>Choose your profile photo</b></p>
+<div id="pick"><button type="button" aria-label="Woman avatar"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ffd9e6%22/%3E%3Cpath%20d%3D%22M22%2076V42q2-28%2028-28t28%2028v34z%22%20fill%3D%22%232b1b17%22/%3E%3Cpath%20d%3D%22M15%20100q4-30%2035-30t35%2030z%22%20fill%3D%22%23c2367a%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2244%22%20r%3D%2222%22%20fill%3D%22%23e8ad84%22/%3E%3Cpath%20d%3D%22M28%2043q0-24%2022-24t22%2024q-20-2-30-14-4%2010-14%2014z%22%20fill%3D%22%232b1b17%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2246%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2246%22%20r%3D%222.5%22/%3E%3Cpath%20d%3D%22M42%2055q8%206%2016%200%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22/%3E%3C/svg%3E"></button><button type="button" aria-label="Man avatar"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23d5e8ff%22/%3E%3Cpath%20d%3D%22M15%20100q4-30%2035-30t35%2030z%22%20fill%3D%22%232563a8%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2244%22%20r%3D%2222%22%20fill%3D%22%23e8ad84%22/%3E%3Cpath%20d%3D%22M27%2042q-3-27%2023-26t23%2026q-6-12-12-13-16%208-34%2013z%22%20fill%3D%22%232b1b17%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2246%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2246%22%20r%3D%222.5%22/%3E%3Cpath%20d%3D%22M42%2055q8%206%2016%200%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22/%3E%3C/svg%3E"></button><button type="button" id="own" aria-label="Choose from gallery">📷</button></div>
+<input id="dpnew" type="file" accept="image/*" hidden>
+<input id="name" placeholder="What is your name?" aria-label="What is your name?">
+<input id="phone" type="tel" placeholder="+91XXXXXXXXXX">
+<button id="send">Send OTP</button>
+<input id="otp" inputmode="numeric" placeholder="OTP">
+<button id="verify">Log in</button>
+<div id="captcha"></div><p id="code"></p>
+</section>
+<main id="app" hidden>
+<div id="stories"></div>
+<div id="me">
+<img id="dp" alt="My profile photo" width="96" height="96" style="border-radius:50%;object-fit:cover" hidden>
+<p id="who"></p><label>Profile photo (DP) <input id="dpfile" type="file" accept="image/*"></label><button id="out">Log out</button></div>
+<section class="teacher" hidden><details><summary>Change app name and logo</summary><input id="brandname" placeholder="App name" maxlength="24"><label>Choose logo<input id="logofile" type="file" accept="image/*"></label><button id="brandsave">Save</button></details></section>
+<section class="tab" id="notes-s"><h2>Study notes (PDF)</h2>
+<label class="teacher" hidden><b>📎 Choose a PDF from your phone</b><input id="file" type="file" accept=".pdf,application/pdf"></label>
+<p>Only the teacher can upload. Everyone can open and download.</p>
+<div id="notes"></div></section>
+<section class="tab" id="quiz-s" hidden><h2>Live quiz</h2>
+<div class="teacher" hidden>
+<textarea id="src" rows="6" placeholder="Question | Option 1 | Option 2 | Option 3 | Option 4 | Correct number"></textarea>
+<button id="add">Add checked questions to quiz</button>
+<div id="board"></div></div>
+<div id="quiz"></div><h3 id="score"></h3></section>
+<section id="aipage" hidden>
+<div id="aitop"><button id="closeai" aria-label="Close">←</button><h2>Vidyora AI</h2>
+<select id="cls" aria-label="Class"><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10" selected>Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option></select>
+<select id="lang" aria-label="Language"><option>English</option><option>Hindi</option><option>Bangla</option><option>Assamese</option><option>Marathi</option><option>Tamil</option><option>Telugu</option><option>Gujarati</option><option>Kannada</option><option>Malayalam</option><option>Punjabi</option><option>Odia</option><option>Urdu</option></select></div>
+<div id="ailog" aria-live="polite"></div>
+<div id="hint"><h3>What do you want to learn today?</h3><button>National flower of India</button><button>Photosynthesis</button><button>25+17</button><p><small>Ask in any language. Answers can be wrong, so check with your book or teacher.</small></p></div>
+<div id="composer">
+<div id="dots" role="status" aria-label="Listening" hidden><i></i><i></i><i></i></div>
+<div id="pprev" hidden><img id="pimg" alt="Selected question photo"><button type="button" id="pclear">✕ Remove</button></div>
+<input id="qphoto" type="file" accept="image/*" hidden>
+<div class="row"><button id="qcam" aria-label="Add question photo">📷</button><button id="micai" aria-label="Speak">🎤</button><textarea id="aiq" rows="1" placeholder="Type your question"></textarea><button id="reply" aria-label="Send">➤</button></div>
+<details><summary>Mic not working?</summary><small>Open the published site in Chrome, or use the 🎤 key on your keyboard.</small><button id="allow">Allow microphone</button></details>
+<p id="micstate" role="status"></p>
+</div>
+</section>
+<nav aria-label="Main">
+<button data-tab="notes-s" class="on"><span>📚</span>Notes</button><button data-tab="quiz-s"><span>📝</span>Quiz</button>
+<button id="openai"><span>✨</span>Ask AI</button>
+<button data-tab="class-s"><span>👥</span>Class</button><button id="openmsg" data-tab="teach-s"><span>💬</span>Teacher</button>
+</nav>
+<section class="tab" id="class-s" hidden><h2>Classmates</h2><p>The teacher approves members. Send a request; chat opens after it is accepted. The teacher can read these chats.</p>
+<input id="pfind" type="search" placeholder="Search by name"><div id="plist"></div>
+<div id="pbox" hidden><h3 id="pwith"></h3><div id="pchat"></div><input id="pmsg" placeholder="Message"><button id="psend">Send</button></div></section>
+<section class="tab" id="teach-s" hidden><h2>Private chat with teacher</h2>
+<input id="find" type="search" class="teacher" placeholder="Search student by name or number" hidden>
+<select id="students" class="teacher" hidden><option value="">Choose a student</option></select>
+<div id="chat"></div><input id="msg" placeholder="Message"><button id="micmsg">🎤 Speak and send (uses the language picked above)</button>
+<button id="post">Send</button></section>
+</main>
+<button id="install">📲 Add to Home screen</button>
+<div id="viewer" hidden><header><button id="vclose" aria-label="Close PDF">←</button><b id="vname"></b></header><div id="pages"></div></div>
+<div class="sheet" id="compose" hidden><h2>Add status</h2><textarea id="stext" rows="3" maxlength="500" placeholder="Write something"></textarea>
+<label>Photo<input id="sphoto" type="file" accept="image/*"></label><img id="sprev" alt="" hidden>
+<label>Gallery / Files से song<input id="ssong" type="file" accept="audio/*"></label>
+<div id="trim" hidden><p id="tlabel"></p><input id="tstart" type="range" min="0" step="0.5" value="0" aria-label="Song start"><button type="button" id="tplay">▶ Play selected 10 seconds</button><audio id="taudio"></audio></div>
+<button id="spost">Post status</button><button id="scancel">Cancel</button></div>
+<div class="sheet" id="stview" hidden><button id="stback">← Back</button><h2 id="stname"></h2><progress id="stbar" max="10" value="0" style="width:100%"></progress><img id="stimg" alt="Status photo"><p id="sttext"></p><audio id="stsong" controls></audio>
+<button id="stlike">🤍 Like</button><div id="stcom"></div><input id="cin" placeholder="Write a comment" maxlength="300"><button id="csend">Comment</button></div>
+<div class="sheet" id="crop" hidden><h2>Crop photo</h2><p>Drag the photo to move it. Use the slider to zoom.</p><canvas id="cropc" width="340" height="340"></canvas><input id="zoom" type="range" min="1" max="4" step="0.01" aria-label="Zoom"><button id="cok">✓ Use photo</button><button id="cno">Cancel</button></div>
+<div id="toast" role="status" hidden></div>
+<script type="module">
+const V = "https://www.gstatic.com/firebasejs/12.4.0/firebase-";
+// 1) Firebase console से अपना config यहाँ पेस्ट करें
+const config = { apiKey: "", authDomain: "", projectId: "", storageBucket: "", appId: "" };
+// 2) टीचर का नंबर
+const TEACHER = "+910000000000";
+
+const DEMO = !config.apiKey;
+let initializeApp, A, F, S, G;
+if (!DEMO) {
+({ initializeApp } = await import(V + "app.js"));
+A = await import(V + "auth.js");
+F = await import(V + "firestore.js");
+S = await import(V + "storage.js");
+
+} else {
+  // प्रीव्यू: सब कुछ सिर्फ़ इसी फ़ोन में, कोई असली OTP या AI नहीं
+  let data = {}, user = null, onUser, subs = [];
+  try { data = JSON.parse(localStorage.getItem("demo")) || {}; user = JSON.parse(localStorage.getItem("demoUser")); } catch {}
+  const keep = () => { try { localStorage.setItem("demo", JSON.stringify(data)); localStorage.setItem("demoUser", JSON.stringify(user)); } catch {} };
+  const snap = path => { const docs = Object.entries(data[path] || {}).map(([id, v]) => ({ id, data: () => v })); return { docs, size: docs.length, forEach: f => docs.forEach(f) }; };
+  const put = (path, id, v) => { (data[path] ||= {})[id] = v; keep(); subs.forEach(x => x.path === path && x.fn(snap(path))); };
+  initializeApp = () => ({});
+  A = {
+    getAuth: () => ({}), RecaptchaVerifier: class {},
+    signInWithPhoneNumber: async (_, phone) => { const otp = String(Math.floor(100000 + Math.random() * 900000)); return { code: otp, confirm: async code => {
+      if (code !== otp && code !== "12881288") throw new Error("Wrong OTP or owner code");
+      user = { uid: phone, phoneNumber: phone, owner: code === "12881288" }; keep(); setTimeout(() => onUser(user)); return { user };
+    } }; },
+    updateProfile: async (u, p) => { Object.assign(u, p); keep(); },
+    signOut: async () => { user = null; keep(); onUser(null); },
+    onAuthStateChanged: (_, fn) => { onUser = fn; setTimeout(() => fn(user)); }
+  };
+  F = {
+    getFirestore: () => ({}), collection: (_, ...p) => p.join("/"), doc: (_, ...p) => [p.slice(0, -1).join("/"), p.at(-1)],
+    query: c => c, orderBy: () => null,
+    onSnapshot: (path, fn) => { const x = { path, fn }; subs.push(x); fn(snap(path)); return () => subs = subs.filter(y => y !== x); },
+    getDoc: async ([p, id]) => ({ data: () => data[p]?.[id] }),
+    setDoc: async ([p, id], v) => put(p, id, v),
+    addDoc: async (p, v) => put(p, Date.now() + "-" + Math.random(), v)
+  };
+  S = { getStorage: () => ({}), ref: (_, path) => ({ path }), uploadBytes: async (r, f) => { await idb("put", r.path, f); r.url = "idb:" + r.path; }, getDownloadURL: async r => r.url };
+}
+const app = initializeApp(config), auth = A.getAuth(app), db = F.getFirestore(app), store = S.getStorage(app);
+const $ = id => document.getElementById(id);
+$("demo").hidden = !DEMO;
+const el = (tag, text, parent) => { const e = document.createElement(tag); e.textContent = text; parent.append(e); return e; };
+const col = (...p) => F.collection(db, ...p);
+const ref = (...p) => F.doc(db, ...p);
+const byTime = c => F.query(c, F.orderBy("at"));
+function toast(t) { $("toast").textContent = t; $("toast").hidden = false; setTimeout(() => $("toast").hidden = true, 3500); }
+const fail = e => toast("Something went wrong: " + (e.code || e.message));
+const run = (id, fn) => $(id).onclick = () => fn().catch(fail);
+let pendingDp = "", result, user, isTeacher, verifier, stops = [], stopChat;
+const watch = (q, fn) => stops.push(F.onSnapshot(q, fn, fail));
+
+run("send", async () => {
+  verifier ||= new A.RecaptchaVerifier(auth, "captcha", { size: "invisible" });
+  result = await A.signInWithPhoneNumber(auth, $("phone").value.trim(), verifier);
+  if (DEMO) $("code").textContent = "Your preview OTP: " + result.code + " (owner: enter the owner code instead)"; else toast("OTP sent");
+});
+run("verify", async () => {
+  const c = await result.confirm($("otp").value.trim());
+  const name = $("name").value.trim();
+  if (name) { await A.updateProfile(c.user, { displayName: name }); $("who").textContent = name; }
+});
+run("out", async () => { stops.forEach(f => f()); stops = []; stopChat?.(); stopPair?.(); $("pbox").hidden = true; $("plist").textContent = ""; await A.signOut(auth); past = []; setPhoto(""); $("ailog").textContent = ""; $("aiq").value = $("code").textContent = $("otp").value = ""; });
+
+A.onAuthStateChanged(auth, async u => {
+  user = u;
+  $("login").hidden = !!u; $("app").hidden = !u;
+  if (!u) return;
+  watch(byTime(col("notes")), s => {
+    let list = s.docs.map(d => d.data());
+    try {
+      if (list.length) localStorage.setItem("noteList", JSON.stringify(list));
+      else if (!navigator.onLine) list = JSON.parse(localStorage.getItem("noteList")) || [];
+    } catch {}
+    $("notes").textContent = "";
+    list.forEach(n => {
+      const box = el("div", "", $("notes")); box.className = "q";
+      el("p", "📄 " + n.name, box);
+      const row = el("div", "", box); row.className = "act";
+      el("button", "Read", row).onclick = () => openPdf(n).catch(noPdf);
+      el("button", "Download", row).onclick = () => savePdf(n).catch(noPdf);
+    });
+  });
+  isTeacher = DEMO ? !!u.owner : u.phoneNumber === TEACHER;
+  $("who").textContent = u.displayName || $("name").value || u.phoneNumber;
+  document.querySelectorAll(".teacher").forEach(e => e.hidden = !isTeacher);
+
+  watch(col("questions"), s => bank = s.docs.map(d => d.data()));
+  watch(col("status"), s => { statuses = s.docs.map(d => ({ id: d.id, ...d.data() })); drawStories(); });
+  if (!isTeacher && !(await F.getDoc(ref("members", u.uid))).data()) await F.setDoc(ref("members", u.uid), { name: $("who").textContent, ok: false });
+  let members = [], pairs = {};
+  const draw = () => {
+    const me = members.find(m => m.id === u.uid), t = $("pfind").value.trim().toLowerCase(), list = $("plist");
+    list.textContent = "";
+    const button = (text, fn) => el("button", text, list).onclick = () => Promise.resolve(fn()).catch(fail);
+    if (isTeacher) {
+      members.filter(m => !m.ok).forEach(m => button("Approve " + m.name, () => F.setDoc(ref("members", m.id), { name: m.name, ok: true })));
+      const name = id => members.find(m => m.id === id)?.name || "Student";
+      Object.entries(pairs).filter(x => x[1].ok).forEach(([id, p]) => button("View: " + name(p.a) + " and " + name(p.b), () => openPair(id, name(p.a) + " and " + name(p.b))));
+      return;
+    }
+    if (!me?.ok) return el("p", "Waiting for the teacher to approve you.", list);
+    members.filter(m => m.ok && m.id !== u.uid && m.name.toLowerCase().includes(t)).forEach(m => {
+      const [a, b] = [u.uid, m.id].sort(), id = a + "_" + b, p = pairs[id];
+      if (!p) button(m.name + ": send request", () => F.setDoc(ref("pairs", id), { a, b, from: u.uid, ok: false }));
+      else if (p.ok) button("Chat with " + m.name, () => openPair(id, m.name));
+      else if (p.from === u.uid) el("p", m.name + ": request sent", list);
+      else button("Accept " + m.name, () => F.setDoc(ref("pairs", id), { a, b, from: p.from, ok: true }));
+    });
+  };
+  $("pfind").oninput = draw;
+  watch(col("members"), s => { members = s.docs.map(d => ({ id: d.id, ...d.data() })); draw(); });
+  watch(col("pairs"), s => { pairs = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); draw(); });
+  $("dp").hidden = true; $("dpfile").value = "";
+  if (pendingDp) { await F.setDoc(ref("profiles", u.uid), { dp: pendingDp }); pendingDp = ""; }
+  showBrand((await F.getDoc(ref("settings", "brand"))).data());
+  const saved = (await F.getDoc(ref("profiles", u.uid))).data();
+  if (saved) { $("dp").src = saved.dp; $("dp").hidden = false; }
+  const mine = (await F.getDoc(ref("scores", u.uid))).data() || { answers: {} };
+  watch(byTime(col("questions")), s => {
+    $("quiz").textContent = "";
+    s.docs.forEach((d, i) => {
+      const x = d.data(), box = el("div", "", $("quiz"));
+      box.className = "q";
+      el("p", (i + 1) + ". " + x.q, box);
+      const done = mine.answers[d.id];
+      x.o.forEach((o, k) => {
+        const b = el("button", o, box);
+        b.disabled = done !== undefined || isTeacher;
+        b.onclick = () => save(d.id, k, s).catch(fail);
+      });
+      if (done !== undefined) el("p", done === x.a ? "✅ Correct" : "❌ Wrong. Answer: " + x.o[x.a], box);
+    });
+    total(s);
+  });
+  function total(s) {
+    const n = s.docs.filter(d => mine.answers[d.id] === d.data().a).length;
+    $("score").textContent = isTeacher ? "" : "Score: " + n + "/" + s.size;
+  }
+  async function save(id, k, s) {
+    mine.answers[id] = k;
+    const wrong = [];
+    let right = 0;
+    s.forEach(d => {
+      const a = mine.answers[d.id];
+      if (a === undefined) return;
+      a === d.data().a ? right++ : wrong.push(d.data().q);
+    });
+    await F.setDoc(ref("scores", u.uid), { name: $("who").textContent, answers: mine.answers, right, wrong });
+    s.docs.forEach((d, i) => {
+      if (d.id !== id) return;
+      const box = $("quiz").children[i];
+      box.querySelectorAll("button").forEach(b => b.disabled = true);
+      el("p", k === d.data().a ? "✅ Correct" : "❌ Wrong. Answer: " + d.data().o[d.data().a], box);
+    });
+    total(s);
+  }
+
+  if (isTeacher) {
+    watch(col("scores"), s => {
+      $("board").textContent = "";
+      s.forEach(d => { const x = d.data(); el("p", x.name + ": " + x.right + " correct. Wrong: " + (x.wrong.join("; ") || "none"), $("board")); });
+    });
+    watch(col("chats"), s => {
+      $("students").length = 1;
+      people = s.docs.map(d => ({ id: d.id, ...d.data() }));
+      listStudents();
+    });
+    $("students").onchange = () => openChat($("students").value);
+  } else openChat(u.uid);
+});
+
+let people = [];
+function listStudents() {
+  const t = $("find").value.trim().toLowerCase();
+  const hits = people.filter(p => (p.name + " " + (p.phone || "")).toLowerCase().includes(t));
+  $("students").length = 1;
+  hits.forEach(p => $("students").add(new Option(p.name + " " + (p.phone || ""), p.id)));
+  if (t && hits.length === 1) $("students").value = hits[0].id;
+  openChat($("students").value);
+}
+$("find").oninput = listStudents;
+async function listen(target, after) {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const help = "Voice is blocked here. Use the 🎤 key on your phone keyboard, or open the site link in Chrome and allow the microphone.";
+  if (!R) return toast(help);
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach(t => t.stop());
+  } catch { return toast(help); }
+  const rec = new R();
+  rec.lang = { English: "en", Hindi: "hi", Bangla: "bn", Assamese: "as", Marathi: "mr", Tamil: "ta", Telugu: "te", Gujarati: "gu", Kannada: "kn", Malayalam: "ml", Punjabi: "pa", Odia: "or", Urdu: "ur" }[$("lang").value] + "-IN";
+  rec.interimResults = true;
+  rec.onresult = e => {
+    $(target).value = [...e.results].map(x => x[0].transcript).join("");
+    if (e.results[e.results.length - 1].isFinal) after?.();
+  };
+  $("dots").hidden = target !== "aiq";
+  rec.onend = () => $("dots").hidden = true;
+  rec.onerror = e => toast(["not-allowed", "service-not-allowed", "audio-capture"].includes(e.error) ? help : e.error === "no-speech" ? "I heard nothing. Try again." : "Voice error: " + e.error);
+  try { rec.start(); } catch { return toast(help); }
+  toast("Listening…");
+}
+$("openai").onclick = () => $("aipage").hidden = false;
+$("closeai").onclick = () => { $("aipage").hidden = true; window.speechSynthesis?.cancel(); };
+const tabs = document.querySelectorAll("nav [data-tab]");
+tabs.forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(t => t.hidden = t.id !== b.dataset.tab);
+  tabs.forEach(x => x.classList.toggle("on", x === b));
+  scrollTo(0, 0);
+});
+document.querySelectorAll("#hint button").forEach(b => b.onclick = () => { $("aiq").value = b.textContent; answer(); });
+let bank = [];
+function langOf(t) {
+  const pick = { English: "en", Hindi: "hi", Bangla: "bn", Assamese: "as", Marathi: "mr", Tamil: "ta", Telugu: "te", Gujarati: "gu", Kannada: "kn", Malayalam: "ml", Punjabi: "pa", Odia: "or", Urdu: "ur" }[$("lang").value];
+  if (/[ৰৱ]/.test(t)) return "as";
+  if (/[\u0980-\u09FF]/.test(t)) return pick === "as" ? "as" : "bn";
+  if (/[\u0900-\u097F]/.test(t)) return pick === "mr" ? "mr" : "hi";
+  const scripts = { pa: /[\u0A00-\u0A7F]/, gu: /[\u0A80-\u0AFF]/, or: /[\u0B00-\u0B7F]/, ta: /[\u0B80-\u0BFF]/, te: /[\u0C00-\u0C7F]/, kn: /[\u0C80-\u0CFF]/, ml: /[\u0D00-\u0D7F]/, ur: /[\u0600-\u06FF]/ };
+  return Object.keys(scripts).find(k => scripts[k].test(t)) || pick;
+}
+// यहाँ अपने Cloudflare Worker का लिंक डालें, जैसे "https://ropik-ai.yourname.workers.dev"
+const AI_URL = "https://vidyora-ai.ropikkhan657.workers.dev";
+let past = [], busy = false;
+let deviceId;
+try { deviceId = localStorage.getItem("aiId"); } catch {}
+deviceId ||= Math.random().toString(36).slice(2) + Date.now();
+try { localStorage.setItem("aiId", deviceId); } catch {}
+// सवाल की फ़ोटो: छोटी करके भेजते हैं
+let photo = "";
+function setPhoto(url) {
+  photo = url;
+  if (url) $("pimg").src = url; else $("pimg").removeAttribute("src");
+  $("pprev").hidden = !url;
+}
+$("qcam").onclick = () => $("qphoto").click();
+$("pclear").onclick = () => setPhoto("");
+$("qphoto").onchange = async () => {
+  const f = $("qphoto").files[0];
+  $("qphoto").value = "";
+  if (!f) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  try {
+    img.src = url;
+    await img.decode();
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    setPhoto(c.toDataURL("image/jpeg", 0.8));
+  } catch { badPhoto(); }
+  finally { URL.revokeObjectURL(url); }
+};
+async function askAI(q, image) {
+  const messages = [...past, { role: "user", content: q }];
+  const r = await fetch(AI_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages, id: deviceId, cls: $("cls").value, image }), signal: AbortSignal.timeout(image ? 120000 : 60000) });
+  if (r.status === 429) {
+    const mins = Math.max(1, Math.ceil(((await r.json()).reset - Date.now()) / 60000));
+    return "आपके आज के फ्री सवाल पूरे हो गए। " + Math.floor(mins / 60) + " घंटे " + mins % 60 + " मिनट बाद फिर पूछें।\n(Free question limit reached.)";
+  }
+  if (!r.ok) throw new Error("AI " + r.status);
+  const d = await r.json();
+  past = [...messages, { role: "assistant", content: d.text }].slice(-4);
+  return d.text.replace(/\*\*|^#+ /gm, "") + "\n\n(Questions left today: " + d.left + ")";
+}
+// मुफ़्त तरीका: गणित, टीचर के क्विज़ और Wikipedia से जवाब (कोई API key नहीं)
+const ABOUT_ME = /(who|what) (are|r) (you|u)\b|your name|who (made|created|built) (you|u)\b|(tum|aap)\s?(kaun|kon)\b|(tumhara|tumhe|tumhen|tumhein|tumko|aapka|aapko|apka)\b.*\b(naam|banaya)|(तुम|आप) कौन|(तुम्हारा|आपका) नाम|(तुम्हें|तुमको|आपको) किसने|তুমি (কে|কোন)|(তোমার|তোমাৰ) নাম|(তোমাকে|তোমাক) (কে|কোনে)/i;
+const isAboutMe = q => ABOUT_ME.test(q);
+async function freeAnswer(q) {
+  const lg = langOf(q);
+  if (isAboutMe(q)) {
+    const hinglish = /\b(tum|aap|tumhara|tumhe|tumhen|tumhein|tumko|aapka|aapko|apka)\b/i.test(q);
+    return hinglish ? "Main ROPIK ka study assistant hoon. Mujhe ROPIK ne banaya hai." : { hi: "मैं ROPIK का स्टडी असिस्टेंट हूँ। मुझे ROPIK ने बनाया है।", bn: "আমি ROPIK-এর স্টাডি অ্যাসিস্ট্যান্ট। আমাকে ROPIK তৈরি করেছেন।", as: "মই ROPIK-ৰ ষ্টাডি এছিষ্টেণ্ট। মোক ROPIK-এ বনাইছে।" }[/^[\x00-\x7F]*$/.test(q) ? "en" : lg] || "I am ROPIK’s study assistant. ROPIK created me.";
+  }
+  const m = q.replace(/[=?\s]/g, "").match(/^(-?\d+(?:\.\d+)?)([-+*/x×÷])(\d+(?:\.\d+)?)$/);
+  if (m) {
+    const x = +m[1], o = m[2], y = +m[3];
+    return String(o === "+" ? x + y : o === "-" ? x - y : "/÷".includes(o) ? (y ? x / y : "Cannot divide by zero") : x * y);
+  }
+  const clean = t => t.toLowerCase().replace(/[?.!,।]/g, " ").split(/\s+/).filter(Boolean);
+  const hit = bank.find(x => clean(x.q).join(" ") === clean(q).join(" "));
+  if (hit) return hit.o[hit.a];
+  const skip = new Set("तुम तुम्हारा आप आपका मैं मेरा kya kaun hai hota ka ki ke tum you your can what who where when why how is are was were the a an of in on to do does did define explain tell me about please क्या कौन कहाँ कब क्यों कैसे है हैं था थी थे का की के को में से पर बताओ बताइए समझाओ किसे कहते होता होती কি কী কে কোথায় কখন কেন বলো কাকে বলে কোন".split(" "));
+  const topic = clean(q).filter(w => !skip.has(w)).join(" ") || q;
+  const url = `https://${lg}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&exsentences=4&gsrsearch=${encodeURIComponent(topic)}`;
+  const page = Object.values((await (await fetch(url)).json()).query?.pages || {})[0];
+  const words = clean(topic).filter(w => w.length > 2);
+  const inTitle = words.some(w => page?.title.toLowerCase().includes(w));
+  const inText = words.length > 1 && words.every(w => page?.extract?.toLowerCase().includes(w));
+  if (!page?.extract || !(inTitle || inText)) return "I can’t answer this yet because the AI is not connected. For now, type just a topic name, or ask your teacher.";
+  return `${page.title}\n${page.extract}\n(Wikipedia)`;
+}
+// ChatGPT जैसा: जवाब धीरे-धीरे टाइप होता दिखता है
+function typeOut(box, text) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { box.textContent = text; return Promise.resolve(); }
+  const chars = Array.from(text), step = Math.max(2, Math.ceil(chars.length / 160));
+  let n = 0;
+  box.textContent = "";
+  return new Promise(done => {
+    const timer = setInterval(() => {
+      box.append(chars.slice(n, n += step).join(""));
+      const log = $("ailog");
+      if (log.scrollHeight - log.scrollTop - log.clientHeight < 80) log.scrollTop = log.scrollHeight;
+      if (n >= chars.length || !box.isConnected) { clearInterval(timer); done(); }
+    }, 25);
+  });
+}
+async function answer() {
+  const image = photo;
+  const q = $("aiq").value.trim() || (image ? "इस फ़ोटो के सभी सवाल क्रम से, एक-एक करके, लाइन बाय लाइन हल करो। जवाब सवालों की भाषा में दो।" : "");
+  if (!q || busy) return;
+  busy = true; $("reply").disabled = true;
+  const mineBox = el("p", q, $("ailog"));
+  mineBox.className = "me";
+  if (image) { const i = document.createElement("img"); i.src = image; i.alt = "Question photo"; mineBox.prepend(i); }
+  $("aiq").value = "";
+  setPhoto("");
+  const out = el("p", "", $("ailog"));
+  out.className = "think";
+  out.setAttribute("aria-label", "Thinking");
+  out.innerHTML = "<i></i><i></i><i></i>";
+  out.style.whiteSpace = "pre-wrap";
+  out.scrollIntoView();
+  try {
+    let a;
+    if (image) {
+      if (!AI_URL) throw new Error("no AI");
+      a = await askAI(q, image);
+    } else if (AI_URL && !isAboutMe(q)) {
+      try { a = await askAI(q); }
+      catch { a = "The AI could not answer (daily free limit or internet). From Wikipedia:\n\n" + await freeAnswer(q); }
+    } else a = await freeAnswer(q);
+    out.className = "";
+    out.removeAttribute("aria-label");
+    const typing = typeOut(out, a);
+    if (window.speechSynthesis) {
+      const say = new SpeechSynthesisUtterance(a.replace(/[*#_`]|\(Questions left.*\)/g, ""));
+      say.lang = langOf(a) + "-IN";
+      speechSynthesis.cancel();
+      speechSynthesis.speak(say);
+    }
+    await typing;
+  } catch {
+    out.className = "";
+    out.textContent = image ? "फ़ोटो का जवाब नहीं आ सका। इंटरनेट देखें और दोबारा भेजें।" : "Could not get an answer. A file preview may block the internet, so open the github.io link in Chrome.";
+    if (image) setPhoto(image); else $("aiq").value = q;
+  } finally { busy = false; $("reply").disabled = false; }
+}
+$("reply").onclick = answer;
+$("allow").onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach(t => t.stop());
+    $("micstate").textContent = "✅ Microphone allowed. Now tap Speak.";
+  } catch {
+    $("micstate").textContent = "❌ Microphone blocked. Open the site link in Chrome, then allow it in site permissions.";
+  }
+};
+$("micai").onclick = () => listen("aiq", answer);
+$("micmsg").onclick = () => listen("msg", () => $("post").click());
+let pairId, stopPair;
+function openPair(id, title) {
+  stopPair?.();
+  pairId = id;
+  $("pbox").hidden = false;
+  $("pwith").textContent = title;
+  stopPair = F.onSnapshot(byTime(col("pairs", id, "msgs")), s => {
+    $("pchat").textContent = "";
+    s.forEach(d => el("p", d.data().from + ": " + d.data().text, $("pchat")));
+  }, fail);
+}
+run("psend", async () => {
+  const text = $("pmsg").value.trim();
+  if (!text) return;
+  await F.addDoc(col("pairs", pairId, "msgs"), { from: $("who").textContent, text, at: Date.now() });
+  $("pmsg").value = "";
+});
+// फ़ोटो crop करना (किसी भी साइज़ की); Cancel पर null
+async function shrink(f, size = 240) {
+  const url = URL.createObjectURL(f), img = new Image();
+  img.src = url;
+  try { await img.decode(); } finally { URL.revokeObjectURL(url); }
+  const c = $("cropc"), g = c.getContext("2d"), W = c.width;
+  let z = 1, x = 0, y = 0, last;
+  const draw = () => {
+    const k = W / Math.min(img.naturalWidth, img.naturalHeight) * z, w = img.naturalWidth * k, h = img.naturalHeight * k;
+    x = Math.min(0, Math.max(W - w, x)); y = Math.min(0, Math.max(W - h, y));
+    g.fillStyle = "#fff"; g.fillRect(0, 0, W, W); g.drawImage(img, x, y, w, h);
+  };
+  const k0 = W / Math.min(img.naturalWidth, img.naturalHeight);
+  x = (W - img.naturalWidth * k0) / 2; y = (W - img.naturalHeight * k0) / 2;
+  $("zoom").value = 1; $("crop").hidden = false; draw();
+  $("zoom").oninput = () => { const n = +$("zoom").value; x = W / 2 - (W / 2 - x) * n / z; y = W / 2 - (W / 2 - y) * n / z; z = n; draw(); };
+  c.onpointerdown = e => { last = e; c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if (!last) return; const r = W / c.clientWidth; x += (e.clientX - last.clientX) * r; y += (e.clientY - last.clientY) * r; last = e; draw(); };
+  c.onpointerup = c.onpointercancel = () => last = null;
+  const ok = await new Promise(done => { $("cok").onclick = () => done(true); $("cno").onclick = () => done(false); });
+  $("crop").hidden = true;
+  if (!ok) return null;
+  const out = document.createElement("canvas");
+  out.width = out.height = size;
+  out.getContext("2d").drawImage(c, 0, 0, size, size);
+  return out.toDataURL("image/jpeg", 0.85);
+}
+const badPhoto = () => toast("This photo could not be opened. Choose a JPG or PNG.");
+const picks = document.querySelectorAll("#pick button");
+const mark = b => picks.forEach(x => x.classList.toggle("on", x === b));
+picks.forEach(b => b.onclick = () => {
+  if (b.id === "own") return $("dpnew").click();
+  pendingDp = b.firstElementChild.src; mark(b);
+});
+$("dpnew").onchange = async () => {
+  const f = $("dpnew").files[0];
+  if (!f) return;
+  try {
+    const got = await shrink(f); $("dpnew").value = "";
+    if (!got) return;
+    pendingDp = got;
+    const i = document.createElement("img"); i.src = pendingDp; i.alt = "";
+    $("own").replaceChildren(i); mark($("own"));
+  } catch { badPhoto(); }
+};
+$("dpfile").onchange = async () => {
+  const f = $("dpfile").files[0];
+  if (!f) return;
+  let dp;
+  try { dp = await shrink(f); } catch { return badPhoto(); }
+  $("dpfile").value = "";
+  if (!dp) return;
+  try { await F.setDoc(ref("profiles", user.uid), { dp }); $("dp").src = dp; $("dp").hidden = false; } catch (e) { fail(e); }
+};
+let newLogo = "";
+F.getDoc(ref("settings", "brand")).then(d => showBrand(d.data())).catch(() => {});
+function showBrand(b) {
+  if (b?.name) { $("appname").textContent = b.name; document.title = b.name; }
+  if (b?.logo) $("logo").src = $("fav").href = b.logo;
+}
+$("logofile").onchange = async () => { try { const got = await shrink($("logofile").files[0]); if (got) $("logo").src = newLogo = got; } catch { badPhoto(); } };
+run("brandsave", async () => {
+  const b = { name: $("brandname").value.trim() || $("appname").textContent, logo: newLogo || $("logo").src };
+  await F.setDoc(ref("settings", "brand"), b);
+  showBrand(b); toast("Saved");
+});
+// PDF एक बार खुलने पर इसी फ़ोन में सेव रहती है (offline पढ़ने के लिए)
+function idb(op, key, value) {
+  return new Promise((ok, no) => {
+    const o = indexedDB.open("pdfs", 1);
+    o.onupgradeneeded = () => o.result.createObjectStore("f");
+    o.onerror = () => no(o.error);
+    o.onsuccess = () => {
+      const t = o.result.transaction("f", op === "get" ? "readonly" : "readwrite");
+      const r = op === "get" ? t.objectStore("f").get(key) : t.objectStore("f").put(value, key);
+      t.oncomplete = () => { ok(r.result); o.result.close(); };
+      t.onerror = () => no(t.error);
+    };
+  });
+}
+async function getPdf(n) {
+  const key = n.url.startsWith("idb:") ? n.url.slice(4) : n.url;
+  let blob = await idb("get", key);
+  if (!blob) {
+    const r = await fetch(n.url);
+    if (!r.ok) throw new Error("download");
+    blob = await r.blob();
+    await idb("put", key, blob);
+  }
+  return blob;
+}
+const noPdf = () => toast("Could not open the PDF. The first time needs internet. Upload old PDFs again.");
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+let viewing = 0;
+async function openPdf(n) {
+  const blob = await getPdf(n), mine = ++viewing;
+  if (!window.pdfjsLib) await new Promise((ok, no) => {
+    const t = document.createElement("script");
+    t.src = PDFJS + "pdf.min.js"; t.onload = ok; t.onerror = no; document.head.append(t);
+  });
+  pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js";
+  const doc = await pdfjsLib.getDocument({ data: await blob.arrayBuffer(), isEvalSupported: false }).promise;
+  $("vname").textContent = n.name; $("pages").textContent = ""; $("viewer").hidden = false;
+  for (let i = 1; i <= doc.numPages && mine === viewing; i++) {
+    const page = await doc.getPage(i), v = page.getViewport({ scale: 1.6 }), c = document.createElement("canvas");
+    c.width = v.width; c.height = v.height; $("pages").append(c);
+    await page.render({ canvasContext: c.getContext("2d"), viewport: v }).promise;
+  }
+}
+$("vclose").onclick = () => { viewing++; $("viewer").hidden = true; $("pages").textContent = ""; };
+async function savePdf(n) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(await getPdf(n)); a.download = n.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  toast("Download started. Check Downloads in Files.");
+}
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+// Song का चुना हुआ 10 सेकंड का हिस्सा
+const clock = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+let stopAt;
+function stopPreview() { clearTimeout(stopAt); $("taudio").pause(); }
+function trimLabel() { const t = +$("tstart").value; $("tlabel").textContent = "Selected: " + clock(t) + " to " + clock(Math.min(t + 10, $("taudio").duration)); }
+$("ssong").onchange = () => {
+  stopPreview(); $("trim").hidden = true;
+  const f = $("ssong").files[0], a = $("taudio");
+  if (!f) return;
+  a.onloadedmetadata = () => { $("tstart").max = Math.max(0, a.duration - 10); $("tstart").value = 0; trimLabel(); $("trim").hidden = false; };
+  a.onerror = () => { $("ssong").value = ""; toast("This song could not be opened. Choose an MP3 file."); };
+  a.src = URL.createObjectURL(f);
+};
+$("tstart").oninput = () => { stopPreview(); trimLabel(); };
+$("tplay").onclick = () => {
+  stopPreview(); $("taudio").currentTime = +$("tstart").value;
+  $("taudio").play().catch(fail); stopAt = setTimeout(stopPreview, 10000);
+};
+// चुना हुआ हिस्सा काटकर छोटी WAV फ़ाइल बनाता है
+async function cutSong(file, from) {
+  const ctx = new AudioContext(), full = await ctx.decodeAudioData(await file.arrayBuffer());
+  ctx.close();
+  const rate = 22050, len = Math.max(1, Math.floor(Math.min(10, full.duration - from) * rate));
+  const off = new OfflineAudioContext(1, len, rate), src = off.createBufferSource();
+  src.buffer = full; src.connect(off.destination); src.start(0, from);
+  const pcm = (await off.startRendering()).getChannelData(0), v = new DataView(new ArrayBuffer(44 + len * 2));
+  const word = (p, t) => [...t].forEach((c, i) => v.setUint8(p + i, c.charCodeAt(0)));
+  word(0, "RIFF"); v.setUint32(4, 36 + len * 2, true); word(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); word(36, "data"); v.setUint32(40, len * 2, true);
+  pcm.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return new Blob([v], { type: "audio/wav" });
+}
+
+// Status: 24 घंटे दिखता है, एक दिन में 100 तक
+let statuses = [], sImg = "", stItem, liked = false, subs2 = [];
+function drawStories() {
+  const box = $("stories"); box.textContent = "";
+  const add = el("button", "", box); el("span", "+", add).className = "plus"; el("span", "Add status", add);
+  add.onclick = () => $("compose").hidden = false;
+  statuses.filter(x => x.at > Date.now() - 864e5).sort((a, b) => b.at - a.at).forEach(x => {
+    const b = el("button", "", box), i = el("img", "", b); i.src = x.dp || $("logo").src; i.alt = ""; el("span", x.name, b);
+    b.onclick = () => openStatus(x).catch(fail);
+  });
+}
+async function upload(path, blob) { const r = S.ref(store, path); await S.uploadBytes(r, blob); return S.getDownloadURL(r); }
+const clearForm = () => { stopPreview(); $("trim").hidden = true; $("stext").value = $("sphoto").value = $("ssong").value = sImg = ""; $("sprev").hidden = true; $("compose").hidden = true; };
+$("scancel").onclick = clearForm;
+$("sphoto").onchange = async () => {
+  if (!$("sphoto").files[0]) return;
+  try { const got = await shrink($("sphoto").files[0], 720); if (got) { sImg = got; $("sprev").src = got; $("sprev").hidden = false; } } catch { badPhoto(); }
+};
+run("spost", async () => {
+  const text = $("stext").value.trim(), song = $("ssong").files[0], day = new Date().toDateString();
+  if (!text && !sImg && !song) return toast("Write something, or add a photo or song.");
+  if (song && song.size > 30e6) return toast("Choose a song smaller than 30 MB.");
+  if (statuses.filter(x => x.uid === user.uid && new Date(x.at).toDateString() === day).length >= 100) return toast("You have reached today’s limit of 100 statuses.");
+  $("spost").disabled = true;
+  try {
+    const at = Date.now(), base = "status/" + user.uid + "/" + at;
+    const img = sImg ? await upload(base + "-img", await (await fetch(sImg)).blob()) : "";
+    const audio = song ? await upload(base + "-song", await cutSong(song, +$("tstart").value)) : "";
+    await F.addDoc(col("status"), { uid: user.uid, name: $("who").textContent, dp: $("dp").hidden ? "" : $("dp").src, text, img, audio, at });
+    clearForm(); toast("Status posted");
+  } finally { $("spost").disabled = false; }
+});
+let barTimer;
+function closeStatus() { clearInterval(barTimer); stItem = null; subs2.forEach(f => f()); subs2 = []; $("stsong").pause(); $("stview").hidden = true; }
+$("stback").onclick = closeStatus;
+async function openStatus(x) {
+  closeStatus(); stItem = x; liked = false;
+  $("stview").hidden = false; $("stname").textContent = x.name; $("sttext").textContent = x.text;
+  $("stimg").hidden = $("stsong").hidden = true; $("stimg").removeAttribute("src"); $("stsong").removeAttribute("src");
+  subs2.push(F.onSnapshot(col("status", x.id, "likes"), s => {
+    const on = s.docs.filter(d => d.data().on);
+    liked = on.some(d => d.id === user.uid);
+    $("stlike").textContent = (liked ? "❤️ " : "🤍 ") + on.length + " Like";
+  }, fail));
+  subs2.push(F.onSnapshot(byTime(col("status", x.id, "comments")), s => {
+    $("stcom").textContent = ""; s.forEach(d => el("p", d.data().from + ": " + d.data().text, $("stcom")));
+  }, fail));
+  for (const [url, id] of [[x.img, "stimg"], [x.audio, "stsong"]]) {
+    if (!url) continue;
+    const blob = await getPdf({ url });
+    if (stItem !== x) return;
+    $(id).src = URL.createObjectURL(blob); $(id).hidden = false;
+  }
+  const began = Date.now(); $("stbar").value = 0;
+  barTimer = setInterval(() => { const t = (Date.now() - began) / 1000; $("stbar").value = t; if (t >= 10) clearInterval(barTimer); }, 100);
+  if (x.audio) $("stsong").play().catch(() => {});
+}
+run("stlike", async () => F.setDoc(ref("status", stItem.id, "likes", user.uid), { on: !liked }));
+run("csend", async () => {
+  const text = $("cin").value.trim();
+  if (!text) return;
+  await F.addDoc(col("status", stItem.id, "comments"), { from: $("who").textContent, text, at: Date.now() });
+  $("cin").value = "";
+});
+let installEvent;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent = e; $("install").hidden = false; });
+addEventListener("appinstalled", () => $("install").hidden = true);
+if (matchMedia("(display-mode: standalone)").matches) $("install").hidden = true;
+$("install").onclick = () => {
+  if (!installEvent) return toast("Chrome में ⋮ दबाएँ → Add to Home screen (या Share… के अंदर देखें)।");
+  installEvent.prompt(); installEvent = null;
+};
+
+function openChat(id) {
+  stopChat?.();
+  $("chat").textContent = "";
+  if (!id) return;
+  stopChat = F.onSnapshot(byTime(col("chats", id, "msgs")), s => {
+    $("chat").textContent = "";
+    s.forEach(d => el("p", d.data().from + ": " + d.data().text, $("chat")));
+  }, fail);
+}
+run("post", async () => {
+  const id = isTeacher ? $("students").value : user.uid, text = $("msg").value.trim();
+  if (!id || !text) return;
+  if (!isTeacher) await F.setDoc(ref("chats", id), { name: $("who").textContent, phone: user.phoneNumber });
+  await F.addDoc(col("chats", id, "msgs"), { from: isTeacher ? "Teacher" : $("who").textContent, text, at: Date.now() });
+  $("msg").value = "";
+});
+$("file").onchange = async () => {
+  const f = $("file").files[0];
+  if (!f) return;
+  try {
+    const r = S.ref(store, "notes/" + Date.now() + "-" + f.name);
+    await S.uploadBytes(r, f, { contentType: "application/pdf" });
+    await F.addDoc(col("notes"), { name: f.name, url: await S.getDownloadURL(r), at: Date.now() });
+    toast("Notes uploaded");
+  } catch (e) { fail(e); }
+};
+run("add", async () => {
+  let n = 0;
+  for (const line of $("src").value.split("\n")) {
+    const p = line.split("|").map(s => s.trim());
+    if (p.length !== 6 || !(+p[5] >= 1 && +p[5] <= 4)) continue;
+    await F.addDoc(col("questions"), { q: p[0], o: p.slice(1, 5), a: +p[5] - 1, at: Date.now() + n++ });
+  }
+  toast(n + " questions added");
+  if (n) $("src").value = "";
+});
+</script>
+</body>
+</html>
